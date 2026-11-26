@@ -6,6 +6,8 @@ services:
     dockerContext: .
     plan: free
     region: oregon
+    branch: main
+    autoDeploy: true
     healthCheckPath: /api/health
     envVars:
       - key: APP_NAME
