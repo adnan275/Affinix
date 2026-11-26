@@ -48,23 +48,23 @@ export default function App() {
   const activeCandidate = candidates.find(c => c.id === selectedCandidateId) || candidates[0];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col font-sans">
       {/* Top Navbar */}
-      <header className="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-50 px-6 py-3.5 flex items-center justify-between shadow-xs">
+      <header className="border-b border-zinc-800/90 bg-[#111116]/95 backdrop-blur sticky top-0 z-50 px-6 py-3.5 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#E4002B] to-rose-500 flex items-center justify-center shadow-md shadow-red-500/20">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#E4002B] via-rose-600 to-red-500 flex items-center justify-center shadow-lg shadow-red-600/30">
             <Cpu className="w-5 h-5 text-white" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-extrabold text-lg tracking-tight text-slate-900">
+              <span className="font-extrabold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-zinc-200 to-zinc-400">
                 Affinix
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-red-50 text-[#E4002B] border border-red-200">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-red-950/60 text-red-400 border border-red-800/60">
                 Enterprise AI
               </span>
             </div>
-            <p className="text-xs text-slate-500 hidden sm:block">
+            <p className="text-xs text-zinc-400 hidden sm:block">
               Autonomous LLM Agents, Semantic Search & Match Recommender
             </p>
           </div>
@@ -72,22 +72,22 @@ export default function App() {
 
         {/* Candidate Selector & Status */}
         <div className="flex items-center gap-4">
-          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs text-slate-600">
+          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">
             <div className="w-2 h-2 rounded-full bg-[#E4002B] animate-pulse" />
-            <span>Index: <strong className="text-slate-900">{systemStats.total_jobs_indexed} Jobs</strong></span>
-            <span className="text-slate-300">•</span>
-            <span className="text-slate-500">BM25 + Dense RRF</span>
+            <span>Index: <strong className="text-white">{systemStats.total_jobs_indexed} Jobs</strong></span>
+            <span className="text-zinc-600">•</span>
+            <span className="text-zinc-400">BM25 + Dense RRF</span>
           </div>
 
-          <div className="flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1">
+          <div className="flex items-center gap-2 bg-zinc-900 border border-zinc-800 rounded-lg px-2.5 py-1">
             <User className="w-3.5 h-3.5 text-[#E4002B]" />
             <select 
               value={selectedCandidateId} 
               onChange={(e) => setSelectedCandidateId(e.target.value)}
-              className="bg-transparent text-xs text-slate-800 font-medium focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs text-zinc-200 font-medium focus:outline-none cursor-pointer"
             >
               {candidates.map(c => (
-                <option key={c.id} value={c.id} className="bg-white text-slate-900">
+                <option key={c.id} value={c.id} className="bg-zinc-900 text-white">
                   {c.full_name} ({c.preferred_role})
                 </option>
               ))}
@@ -97,7 +97,7 @@ export default function App() {
       </header>
 
       {/* Navigation Tabs */}
-      <nav className="border-b border-slate-200 bg-white px-6 py-2 flex items-center gap-2 overflow-x-auto">
+      <nav className="border-b border-zinc-800/70 bg-[#0d0d12] px-6 py-2 flex items-center gap-2 overflow-x-auto">
         <TabButton 
           active={activeTab === 'agent'} 
           onClick={() => setActiveTab('agent')}
@@ -153,14 +153,14 @@ function TabButton({ active, onClick, icon, label, badge }) {
       onClick={onClick}
       className={`flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
         active 
-          ? 'bg-red-50 text-[#E4002B] border border-red-200 shadow-xs' 
-          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent'
+          ? 'bg-red-500/15 text-[#E4002B] border border-red-500/40 shadow-sm shadow-red-500/15' 
+          : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40 border border-transparent'
       }`}
     >
       {icon}
       <span>{label}</span>
       {badge && (
-        <span className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${active ? 'bg-red-100 text-[#E4002B]' : 'bg-slate-200 text-slate-600'}`}>
+        <span className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${active ? 'bg-red-950/60 text-red-300 border border-red-800/50' : 'bg-zinc-800 text-zinc-400'}`}>
           {badge}
         </span>
       )}
@@ -236,40 +236,40 @@ function AgentView({ candidate, onNavigateToJob }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-170px)]">
       {/* Chat Area */}
-      <div className="lg:col-span-7 flex flex-col bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
-        <div className="px-5 py-3 border-b border-slate-200 bg-[#F1F5F9] flex items-center justify-between">
+      <div className="lg:col-span-7 flex flex-col bg-[#111116] border border-zinc-800 rounded-2xl overflow-hidden shadow-xl">
+        <div className="px-5 py-3 border-b border-zinc-800/80 bg-zinc-900/80 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Bot className="w-4 h-4 text-[#E4002B]" />
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-800">Affinix AI Agent Session</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-zinc-200">Affinix AI Agent Session</span>
           </div>
           {sessionId && (
-            <span className="text-[10px] font-mono text-slate-500 bg-slate-200 px-2 py-0.5 rounded">
+            <span className="text-[10px] font-mono text-zinc-400 bg-zinc-800 px-2 py-0.5 rounded border border-zinc-700">
               ID: {sessionId}
             </span>
           )}
         </div>
 
         {/* Message Stream */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-white">
+        <div className="flex-1 overflow-y-auto p-5 space-y-4 bg-[#0d0d12]">
           {messages.map((m, idx) => (
             <div key={idx} className={`flex gap-3 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
               {m.role === 'assistant' && (
-                <div className="w-7 h-7 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-7 h-7 rounded-lg bg-red-950/60 border border-red-800/50 flex items-center justify-center shrink-0 mt-0.5">
                   <Bot className="w-4 h-4 text-[#E4002B]" />
                 </div>
               )}
               <div className={`max-w-[85%] rounded-2xl p-4 text-sm leading-relaxed ${
                 m.role === 'user' 
-                  ? 'bg-[#E4002B] text-white rounded-br-none shadow-sm' 
-                  : 'bg-[#F8FAFC] border border-slate-200 text-slate-800 rounded-bl-none'
+                  ? 'bg-[#E4002B] text-white rounded-br-none shadow-md shadow-red-600/30' 
+                  : 'bg-zinc-900 border border-zinc-800/90 text-zinc-200 rounded-bl-none'
               }`}>
                 <div className="whitespace-pre-wrap font-sans text-xs sm:text-sm">
                   {m.content}
                 </div>
                 {m.tool_calls && m.tool_calls.length > 0 && (
-                  <div className="mt-3 pt-3 border-t border-slate-200 flex flex-wrap gap-2">
+                  <div className="mt-3 pt-3 border-t border-zinc-800 flex flex-wrap gap-2">
                     {m.tool_calls.map((t, ti) => (
-                      <span key={ti} className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200/80 text-slate-800 border border-slate-300">
+                      <span key={ti} className="inline-flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-950 text-red-400 border border-red-900/60">
                         <Terminal className="w-3 h-3 text-[#E4002B]" />
                         tool: {t.name}
                       </span>
@@ -281,8 +281,8 @@ function AgentView({ candidate, onNavigateToJob }) {
           ))}
 
           {loading && (
-            <div className="flex gap-3 items-center text-xs text-slate-500">
-              <div className="w-7 h-7 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center">
+            <div className="flex gap-3 items-center text-xs text-zinc-400">
+              <div className="w-7 h-7 rounded-lg bg-red-950/60 border border-red-800/50 flex items-center justify-center">
                 <RefreshCw className="w-3.5 h-3.5 text-[#E4002B] animate-spin" />
               </div>
               <span>Agent selecting tools, querying index, and formulating response...</span>
@@ -291,13 +291,13 @@ function AgentView({ candidate, onNavigateToJob }) {
         </div>
 
         {/* Quick Prompts */}
-        <div className="px-5 py-2 bg-[#F1F5F9] border-t border-slate-200 flex items-center gap-2 overflow-x-auto">
-          <span className="text-[10px] uppercase font-bold text-slate-500 shrink-0">Suggestions:</span>
+        <div className="px-5 py-2 bg-zinc-900/70 border-t border-zinc-800/80 flex items-center gap-2 overflow-x-auto">
+          <span className="text-[10px] uppercase font-bold text-zinc-500 shrink-0">Suggestions:</span>
           {quickPrompts.map((p, i) => (
             <button
               key={i}
               onClick={() => handleSend(p)}
-              className="text-xs bg-white hover:bg-slate-200/70 border border-slate-200 text-slate-700 px-2.5 py-1 rounded-md whitespace-nowrap transition-colors shadow-xs"
+              className="text-xs bg-zinc-800 hover:bg-zinc-700/80 border border-zinc-700/60 text-zinc-300 px-2.5 py-1 rounded-md whitespace-nowrap transition-colors"
             >
               {p}
             </button>
@@ -305,7 +305,7 @@ function AgentView({ candidate, onNavigateToJob }) {
         </div>
 
         {/* Input Bar */}
-        <div className="p-4 bg-white border-t border-slate-200">
+        <div className="p-4 bg-[#111116] border-t border-zinc-800">
           <form 
             onSubmit={(e) => { e.preventDefault(); handleSend(); }}
             className="flex items-center gap-2"
@@ -315,12 +315,12 @@ function AgentView({ candidate, onNavigateToJob }) {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask agent to search jobs, compute fit scores, draft outreach pitch..."
-              className="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#E4002B] transition-colors"
+              className="flex-1 bg-black border border-zinc-700/80 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-[#E4002B] transition-colors"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="bg-[#E4002B] hover:bg-[#C80026] disabled:opacity-50 text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 shadow-md shadow-red-500/20"
+              className="bg-[#E4002B] hover:bg-[#C80026] disabled:opacity-50 text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 shadow-lg shadow-red-600/30 font-bold"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Send</span>
@@ -332,10 +332,10 @@ function AgentView({ candidate, onNavigateToJob }) {
       {/* Agent Trace & Memory Inspector */}
       <div className="lg:col-span-5 flex flex-col gap-4 overflow-y-auto">
         {/* Tool Call & Structured Reasoning Card */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-          <div className="flex items-center gap-2 mb-3 pb-3 border-b border-slate-200">
+        <div className="bg-[#111116] border border-zinc-800 rounded-2xl p-5 shadow-xl">
+          <div className="flex items-center gap-2 mb-3 pb-3 border-b border-zinc-800">
             <Terminal className="w-4 h-4 text-[#E4002B]" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-200">
               Agent Execution & Reasoning Trace
             </h3>
           </div>
@@ -343,15 +343,15 @@ function AgentView({ candidate, onNavigateToJob }) {
           {lastTrace ? (
             <div className="space-y-4">
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-500 block mb-1">Detected Intent</span>
-                <div className="text-xs font-mono text-[#E4002B] bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-lg font-semibold">
+                <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">Detected Intent</span>
+                <div className="text-xs font-mono text-red-400 bg-red-950/40 border border-red-800/50 px-2.5 py-1.5 rounded-lg font-semibold">
                   {lastTrace.reasoning?.intent || 'general'}
                 </div>
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-500 block mb-1">Reasoning Plan</span>
-                <ul className="text-xs text-slate-700 space-y-1 list-disc list-inside bg-[#F8FAFC] p-2.5 rounded-lg border border-slate-200">
+                <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">Reasoning Plan</span>
+                <ul className="text-xs text-zinc-300 space-y-1 list-disc list-inside bg-zinc-950 p-2.5 rounded-lg border border-zinc-800">
                   {lastTrace.reasoning?.plan?.map((step, si) => (
                     <li key={si}>{step}</li>
                   ))}
@@ -359,20 +359,20 @@ function AgentView({ candidate, onNavigateToJob }) {
               </div>
 
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-500 block mb-1">Executed Tools ({lastTrace.tools?.length || 0})</span>
+                <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">Executed Tools ({lastTrace.tools?.length || 0})</span>
                 <div className="space-y-2">
                   {lastTrace.tools?.map((tool, ti) => (
-                    <div key={ti} className="bg-[#F8FAFC] border border-slate-200 rounded-lg p-2.5 text-xs font-mono">
-                      <div className="flex items-center justify-between text-[#E4002B] font-semibold mb-1">
+                    <div key={ti} className="bg-black border border-zinc-800 rounded-lg p-2.5 text-xs font-mono">
+                      <div className="flex items-center justify-between text-red-400 font-semibold mb-1">
                         <span>call: {tool.name}</span>
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                       </div>
-                      <div className="text-slate-600 text-[11px] mb-1">
+                      <div className="text-zinc-400 text-[11px] mb-1">
                         args: {JSON.stringify(tool.arguments)}
                       </div>
                       <details className="mt-1">
-                        <summary className="text-[10px] text-slate-500 hover:text-slate-700 cursor-pointer">View Structured Output</summary>
-                        <pre className="mt-1 p-2 bg-slate-100 rounded text-[10px] text-slate-800 overflow-x-auto max-h-36">
+                        <summary className="text-[10px] text-zinc-500 hover:text-zinc-300 cursor-pointer">View Structured Output</summary>
+                        <pre className="mt-1 p-2 bg-zinc-950 border border-zinc-800 rounded text-[10px] text-zinc-300 overflow-x-auto max-h-36">
                           {JSON.stringify(tool.output, null, 2)}
                         </pre>
                       </details>
@@ -382,47 +382,47 @@ function AgentView({ candidate, onNavigateToJob }) {
               </div>
             </div>
           ) : (
-            <div className="py-8 text-center text-xs text-slate-500">
+            <div className="py-8 text-center text-xs text-zinc-500">
               No tool calls yet in this session. Ask the agent a question to observe autonomous tool dispatching.
             </div>
           )}
         </div>
 
         {/* Candidate Context & Memory Store */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
-          <div className="flex items-center justify-between mb-3 pb-3 border-b border-slate-200">
+        <div className="bg-[#111116] border border-zinc-800 rounded-2xl p-5 shadow-xl">
+          <div className="flex items-center justify-between mb-3 pb-3 border-b border-zinc-800">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-200">
                 Candidate Episodic Memory
               </h3>
             </div>
-            <span className="text-[10px] text-slate-500 font-mono">
+            <span className="text-[10px] text-zinc-400 font-mono">
               Profile: {candidate?.full_name || 'Active'}
             </span>
           </div>
 
           <div className="space-y-3">
-            <div className="bg-[#F8FAFC] p-3 rounded-lg border border-slate-200 text-xs">
-              <div className="text-slate-600 mb-1">Target Role: <strong className="text-slate-900">{candidate?.preferred_role}</strong></div>
-              <div className="text-slate-600 mb-1">Experience: <strong className="text-slate-900">{candidate?.years_experience} Years</strong></div>
-              <div className="text-slate-600 mb-1">Work Mode: <strong className="text-slate-900">{candidate?.preferred_work_mode}</strong></div>
-              <div className="text-slate-600">Target Salary: <strong className="text-slate-900">${candidate?.expected_salary?.toLocaleString()}</strong></div>
+            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800 text-xs">
+              <div className="text-zinc-400 mb-1">Target Role: <strong className="text-zinc-100">{candidate?.preferred_role}</strong></div>
+              <div className="text-zinc-400 mb-1">Experience: <strong className="text-zinc-100">{candidate?.years_experience} Years</strong></div>
+              <div className="text-zinc-400 mb-1">Work Mode: <strong className="text-zinc-100">{candidate?.preferred_work_mode}</strong></div>
+              <div className="text-zinc-400">Target Salary: <strong className="text-zinc-100">${candidate?.expected_salary?.toLocaleString()}</strong></div>
             </div>
 
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-500 block mb-1.5">Persisted Preferences</span>
+              <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1.5">Persisted Preferences</span>
               {activeMemory.length > 0 ? (
                 <div className="space-y-1.5">
                   {activeMemory.map((mem, mi) => (
-                    <div key={mi} className="flex items-center justify-between bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 text-xs">
-                      <span className="font-mono text-slate-600">{mem.memory_key}:</span>
-                      <span className="text-[#E4002B] font-semibold">{mem.memory_value}</span>
+                    <div key={mi} className="flex items-center justify-between bg-zinc-950 px-3 py-1.5 rounded-lg border border-zinc-800 text-xs">
+                      <span className="font-mono text-zinc-400">{mem.memory_key}:</span>
+                      <span className="text-red-400 font-semibold">{mem.memory_value}</span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-xs text-slate-500 py-2">
+                <div className="text-xs text-zinc-500 py-2">
                   No custom constraints stored yet. Say e.g. "I only want remote roles" to test memory persistence.
                 </div>
               )}
@@ -480,23 +480,23 @@ function SearchView({ candidateId }) {
   return (
     <div className="space-y-6">
       {/* Search Header Bar */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+      <div className="bg-[#111116] border border-zinc-800 rounded-2xl p-6 shadow-xl">
         <form onSubmit={(e) => { e.preventDefault(); handleSearch(); }} className="flex flex-col md:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+            <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3.5" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by keywords, tech stack, or natural language query (e.g. distributed systems Go Kafka)..."
-              className="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#E4002B] transition-colors"
+              className="w-full bg-black border border-zinc-700/80 rounded-xl pl-10 pr-4 py-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-[#E4002B] transition-colors"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="bg-[#E4002B] hover:bg-[#C80026] text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md shadow-red-500/20"
+            className="bg-[#E4002B] hover:bg-[#C80026] text-white px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-red-600/30"
           >
             {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
             <span>Search Jobs</span>
@@ -504,13 +504,13 @@ function SearchView({ candidateId }) {
         </form>
 
         {/* Filter Row */}
-        <div className="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-4 pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-4">
           {/* Mode Selector */}
-          <div className="flex items-center gap-1.5 bg-[#F1F5F9] p-1 rounded-xl border border-slate-200">
+          <div className="flex items-center gap-1.5 bg-black p-1 rounded-xl border border-zinc-800">
             <button
               onClick={() => setMode('hybrid')}
               className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                mode === 'hybrid' ? 'bg-[#E4002B] text-white shadow-xs' : 'text-slate-600 hover:text-slate-950'
+                mode === 'hybrid' ? 'bg-[#E4002B] text-white shadow-xs' : 'text-zinc-400 hover:text-white'
               }`}
             >
               Hybrid RRF
@@ -518,7 +518,7 @@ function SearchView({ candidateId }) {
             <button
               onClick={() => setMode('semantic')}
               className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                mode === 'semantic' ? 'bg-[#E4002B] text-white shadow-xs' : 'text-slate-600 hover:text-slate-950'
+                mode === 'semantic' ? 'bg-[#E4002B] text-white shadow-xs' : 'text-zinc-400 hover:text-white'
               }`}
             >
               Semantic Dense
@@ -526,7 +526,7 @@ function SearchView({ candidateId }) {
             <button
               onClick={() => setMode('bm25')}
               className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
-                mode === 'bm25' ? 'bg-[#E4002B] text-white shadow-xs' : 'text-slate-600 hover:text-slate-950'
+                mode === 'bm25' ? 'bg-[#E4002B] text-white shadow-xs' : 'text-zinc-400 hover:text-white'
               }`}
             >
               BM25 Keyword
@@ -538,7 +538,7 @@ function SearchView({ candidateId }) {
             <select
               value={seniority}
               onChange={(e) => setSeniority(e.target.value)}
-              className="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-[#E4002B]"
+              className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-[#E4002B]"
             >
               <option value="">All Seniorities</option>
               <option value="Junior">Junior</option>
@@ -551,7 +551,7 @@ function SearchView({ candidateId }) {
             <select
               value={workMode}
               onChange={(e) => setWorkMode(e.target.value)}
-              className="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:border-[#E4002B]"
+              className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-[#E4002B]"
             >
               <option value="">All Work Modes</option>
               <option value="Remote">Remote</option>
@@ -563,44 +563,44 @@ function SearchView({ candidateId }) {
       </div>
 
       {/* Results Header */}
-      <div className="flex items-center justify-between text-xs text-slate-500">
-        <span>Found <strong className="text-slate-900">{total}</strong> jobs ranked by {mode.toUpperCase()} + Personalized Fit</span>
+      <div className="flex items-center justify-between text-xs text-zinc-400">
+        <span>Found <strong className="text-zinc-100">{total}</strong> jobs ranked by {mode.toUpperCase()} + Personalized Fit</span>
       </div>
 
       {/* Results Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {results.map((r, i) => (
-          <div key={i} className="bg-white border border-slate-200 hover:border-slate-300 rounded-2xl p-5 transition-all shadow-xs flex flex-col justify-between">
+          <div key={i} className="bg-[#111116] border border-zinc-800/90 hover:border-zinc-700 rounded-2xl p-5 transition-all shadow-md flex flex-col justify-between">
             <div>
               <div className="flex items-start justify-between gap-3 mb-2">
                 <div>
-                  <h3 className="font-bold text-base text-slate-900">{r.job.title}</h3>
+                  <h3 className="font-bold text-base text-zinc-100">{r.job.title}</h3>
                   <p className="text-xs font-semibold text-[#E4002B]">{r.job.company}</p>
                 </div>
                 <div className="flex flex-col items-end">
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-red-50 text-[#E4002B] border border-red-200">
+                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-red-950/50 text-red-400 border border-red-800/60">
                     {Math.round(r.score * 100)}% Fit
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono mt-0.5">ID: {r.job.id}</span>
+                  <span className="text-[10px] text-zinc-500 font-mono mt-0.5">ID: {r.job.id}</span>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2 mb-3 text-xs text-slate-600">
-                <span className="flex items-center gap-1 bg-[#F1F5F9] px-2 py-0.5 rounded border border-slate-200">
-                  <Briefcase className="w-3 h-3 text-slate-500" />
+              <div className="flex flex-wrap items-center gap-2 mb-3 text-xs text-zinc-400">
+                <span className="flex items-center gap-1 bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800">
+                  <Briefcase className="w-3 h-3 text-zinc-400" />
                   {r.job.seniority_level}
                 </span>
-                <span className="flex items-center gap-1 bg-[#F1F5F9] px-2 py-0.5 rounded border border-slate-200">
-                  <MapPin className="w-3 h-3 text-slate-500" />
+                <span className="flex items-center gap-1 bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800">
+                  <MapPin className="w-3 h-3 text-zinc-400" />
                   {r.job.work_mode} ({r.job.location})
                 </span>
-                <span className="flex items-center gap-1 bg-[#F1F5F9] px-2 py-0.5 rounded border border-slate-200">
-                  <DollarSign className="w-3 h-3 text-emerald-600 font-semibold" />
+                <span className="flex items-center gap-1 bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800">
+                  <DollarSign className="w-3 h-3 text-emerald-400 font-semibold" />
                   ${r.job.salary_min.toLocaleString()} - ${r.job.salary_max.toLocaleString()}
                 </span>
               </div>
 
-              <p className="text-xs text-slate-600 line-clamp-2 mb-4 leading-relaxed">
+              <p className="text-xs text-zinc-300 line-clamp-2 mb-4 leading-relaxed">
                 {r.job.description}
               </p>
 
@@ -613,8 +613,8 @@ function SearchView({ candidateId }) {
                       key={ski} 
                       className={`text-[10px] font-mono px-2 py-0.5 rounded ${
                         isMatched 
-                          ? 'bg-red-50 text-[#E4002B] border border-red-200 font-semibold' 
-                          : 'bg-slate-100 text-slate-600 border border-slate-200'
+                          ? 'bg-red-950/60 text-red-300 border border-red-800/60 font-semibold' 
+                          : 'bg-zinc-900 text-zinc-400 border border-zinc-800'
                       }`}
                     >
                       {sk}
@@ -625,13 +625,13 @@ function SearchView({ candidateId }) {
             </div>
 
             {r.breakdown && (
-              <div className="pt-3 border-t border-slate-200 text-[11px] text-slate-600 bg-[#F8FAFC] p-2.5 rounded-lg">
+              <div className="pt-3 border-t border-zinc-800 text-[11px] text-zinc-400 bg-black/40 p-2.5 rounded-lg border border-zinc-850">
                 <div className="flex justify-between mb-1">
-                  <span>Skill Overlap: <strong className="text-slate-900">{Math.round(r.breakdown.skill_overlap_score * 100)}%</strong></span>
-                  <span>Exp Fit: <strong className="text-slate-900">{Math.round(r.breakdown.experience_fit_score * 100)}%</strong></span>
-                  <span>Salary Fit: <strong className="text-slate-900">{Math.round(r.breakdown.salary_fit_score * 100)}%</strong></span>
+                  <span>Skill Overlap: <strong className="text-zinc-200">{Math.round(r.breakdown.skill_overlap_score * 100)}%</strong></span>
+                  <span>Exp Fit: <strong className="text-zinc-200">{Math.round(r.breakdown.experience_fit_score * 100)}%</strong></span>
+                  <span>Salary Fit: <strong className="text-zinc-200">{Math.round(r.breakdown.salary_fit_score * 100)}%</strong></span>
                 </div>
-                <p className="text-slate-500 italic mt-1 line-clamp-1">{r.breakdown.reasoning}</p>
+                <p className="text-zinc-500 italic mt-1 line-clamp-1">{r.breakdown.reasoning}</p>
               </div>
             )}
           </div>
@@ -672,45 +672,45 @@ function MatcherCandidateView({ candidate, onReloadCandidates }) {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Left Column: Active Candidate Profile */}
       <div className="lg:col-span-5 space-y-6">
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
-          <div className="flex items-center gap-3 mb-4 pb-4 border-b border-slate-200">
-            <div className="w-12 h-12 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center">
+        <div className="bg-[#111116] border border-zinc-800 rounded-2xl p-6 shadow-xl">
+          <div className="flex items-center gap-3 mb-4 pb-4 border-b border-zinc-800">
+            <div className="w-12 h-12 rounded-xl bg-red-950/60 border border-red-800/60 flex items-center justify-center shadow-md shadow-red-600/20">
               <User className="w-6 h-6 text-[#E4002B]" />
             </div>
             <div>
-              <h2 className="font-bold text-lg text-slate-900">{candidate?.full_name}</h2>
-              <p className="text-xs text-slate-500">{candidate?.headline}</p>
+              <h2 className="font-bold text-lg text-white">{candidate?.full_name}</h2>
+              <p className="text-xs text-zinc-400">{candidate?.headline}</p>
             </div>
           </div>
 
           <div className="space-y-3 text-xs">
-            <div className="flex justify-between py-1 border-b border-slate-100">
-              <span className="text-slate-500">Email</span>
-              <span className="font-mono text-slate-800">{candidate?.email}</span>
+            <div className="flex justify-between py-1 border-b border-zinc-800/60">
+              <span className="text-zinc-500">Email</span>
+              <span className="font-mono text-zinc-200">{candidate?.email}</span>
             </div>
-            <div className="flex justify-between py-1 border-b border-slate-100">
-              <span className="text-slate-500">Years Experience</span>
-              <span className="font-bold text-slate-800">{candidate?.years_experience} Years</span>
+            <div className="flex justify-between py-1 border-b border-zinc-800/60">
+              <span className="text-zinc-500">Years Experience</span>
+              <span className="font-bold text-zinc-200">{candidate?.years_experience} Years</span>
             </div>
-            <div className="flex justify-between py-1 border-b border-slate-100">
-              <span className="text-slate-500">Preferred Role</span>
-              <span className="font-bold text-slate-800">{candidate?.preferred_role}</span>
+            <div className="flex justify-between py-1 border-b border-zinc-800/60">
+              <span className="text-zinc-500">Preferred Role</span>
+              <span className="font-bold text-zinc-200">{candidate?.preferred_role}</span>
             </div>
-            <div className="flex justify-between py-1 border-b border-slate-100">
-              <span className="text-slate-500">Preferred Work Mode</span>
-              <span className="font-bold text-slate-800">{candidate?.preferred_work_mode}</span>
+            <div className="flex justify-between py-1 border-b border-zinc-800/60">
+              <span className="text-zinc-500">Preferred Work Mode</span>
+              <span className="font-bold text-zinc-200">{candidate?.preferred_work_mode}</span>
             </div>
             <div className="flex justify-between py-1">
-              <span className="text-slate-500">Expected Salary</span>
-              <span className="font-bold text-emerald-600">${candidate?.expected_salary?.toLocaleString()}</span>
+              <span className="text-zinc-500">Expected Salary</span>
+              <span className="font-bold text-emerald-400">${candidate?.expected_salary?.toLocaleString()}</span>
             </div>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-slate-200">
-            <span className="text-[10px] uppercase font-bold text-slate-500 block mb-2">Verified Skill Taxonomy</span>
+          <div className="mt-5 pt-4 border-t border-zinc-800">
+            <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-2">Verified Skill Taxonomy</span>
             <div className="flex flex-wrap gap-1.5">
               {candidate?.skills?.map((sk, i) => (
-                <span key={i} className="text-xs font-mono bg-[#F1F5F9] border border-slate-200 text-slate-700 px-2.5 py-1 rounded-md">
+                <span key={i} className="text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md">
                   {sk.skill_name} <span className="text-[10px] text-[#E4002B] font-semibold">({sk.proficiency})</span>
                 </span>
               ))}
@@ -720,16 +720,16 @@ function MatcherCandidateView({ candidate, onReloadCandidates }) {
       </div>
 
       {/* Right Column: Freeform Resume Extractor */}
-      <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col justify-between">
+      <div className="lg:col-span-7 bg-[#111116] border border-zinc-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
         <div>
-          <div className="flex items-center gap-2 mb-3 pb-3 border-b border-slate-200">
+          <div className="flex items-center gap-2 mb-3 pb-3 border-b border-zinc-800">
             <Code2 className="w-4 h-4 text-[#E4002B]" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-200">
               AI Resume Parser & Skill Extraction Pipeline
             </h3>
           </div>
 
-          <p className="text-xs text-slate-500 mb-3">
+          <p className="text-xs text-zinc-400 mb-3">
             Paste raw resume markdown or plain text to run zero-shot technical entity extraction, experience duration estimation, and suggested role categorization.
           </p>
 
@@ -737,14 +737,14 @@ function MatcherCandidateView({ candidate, onReloadCandidates }) {
             value={resumeText}
             onChange={(e) => setResumeText(e.target.value)}
             rows={7}
-            className="w-full bg-[#F8FAFC] border border-slate-300 rounded-xl p-3.5 text-xs font-mono text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#E4002B] transition-colors"
+            className="w-full bg-black border border-zinc-800 rounded-xl p-3.5 text-xs font-mono text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-[#E4002B] transition-colors"
           />
 
           <div className="mt-3 flex justify-end">
             <button
               onClick={handleParseResume}
               disabled={parsing || !resumeText.trim()}
-              className="bg-[#E4002B] hover:bg-[#C80026] disabled:opacity-50 text-white px-5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shadow-md shadow-red-500/20"
+              className="bg-[#E4002B] hover:bg-[#C80026] disabled:opacity-50 text-white px-5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shadow-lg shadow-red-600/30"
             >
               {parsing ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
               <span>Extract Skills & Profile</span>
@@ -753,21 +753,21 @@ function MatcherCandidateView({ candidate, onReloadCandidates }) {
         </div>
 
         {parsedProfile && (
-          <div className="mt-6 pt-5 border-t border-slate-200 bg-[#F8FAFC] p-4 rounded-xl border border-slate-200">
+          <div className="mt-6 pt-5 border-t border-zinc-800 bg-zinc-950 p-4 rounded-xl border border-zinc-800/90">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold text-slate-900">{parsedProfile.full_name}</span>
-              <span className="text-[10px] font-mono text-[#E4002B] bg-red-50 px-2 py-0.5 rounded border border-red-200 font-semibold">
+              <span className="text-xs font-bold text-zinc-100">{parsedProfile.full_name}</span>
+              <span className="text-[10px] font-mono text-[#E4002B] bg-red-950/60 px-2 py-0.5 rounded border border-red-800/50 font-semibold">
                 {parsedProfile.years_experience} Years Estimated Exp
               </span>
             </div>
 
-            <div className="text-xs text-slate-600 mb-3">{parsedProfile.headline}</div>
+            <div className="text-xs text-zinc-400 mb-3">{parsedProfile.headline}</div>
 
             <div className="mb-3">
-              <span className="text-[10px] uppercase font-bold text-slate-500 block mb-1">Extracted Technical Skills</span>
+              <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">Extracted Technical Skills</span>
               <div className="flex flex-wrap gap-1.5">
                 {parsedProfile.skills.map((s, idx) => (
-                  <span key={idx} className="text-[11px] font-mono bg-red-50 text-[#E4002B] border border-red-200 px-2 py-0.5 rounded font-medium">
+                  <span key={idx} className="text-[11px] font-mono bg-red-950/40 text-red-300 border border-red-900/50 px-2 py-0.5 rounded font-medium">
                     {s}
                   </span>
                 ))}
@@ -775,10 +775,10 @@ function MatcherCandidateView({ candidate, onReloadCandidates }) {
             </div>
 
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-500 block mb-1">Recommended Roles</span>
+              <span className="text-[10px] uppercase font-bold text-zinc-500 block mb-1">Recommended Roles</span>
               <div className="flex flex-wrap gap-1.5">
                 {parsedProfile.suggested_roles.map((r, idx) => (
-                  <span key={idx} className="text-[11px] font-semibold bg-slate-100 text-slate-800 border border-slate-200 px-2.5 py-0.5 rounded">
+                  <span key={idx} className="text-[11px] font-semibold bg-zinc-900 text-zinc-200 border border-zinc-800 px-2.5 py-0.5 rounded">
                     {r}
                   </span>
                 ))}
@@ -822,13 +822,13 @@ function IngestStreamView({ onJobIngested }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-[#111116] border border-zinc-800 rounded-2xl p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <Activity className="w-5 h-5 text-[#E4002B]" />
             Dynamic Job Ingestion Stream & Real-Time Indexer
           </h2>
-          <p className="text-xs text-slate-500 mt-1 max-w-2xl">
+          <p className="text-xs text-zinc-400 mt-1 max-w-2xl">
             Simulate a constantly changing jobs index. When new positions arrive, they are instantly normalized, written to SQLite, and incrementally indexed in both BM25 inverted index and dense semantic vector store with zero downtime.
           </p>
         </div>
@@ -836,7 +836,7 @@ function IngestStreamView({ onJobIngested }) {
         <button
           onClick={triggerIngest}
           disabled={ingesting}
-          className="bg-[#E4002B] hover:bg-[#C80026] disabled:opacity-50 text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-md shadow-red-500/20 shrink-0"
+          className="bg-[#E4002B] hover:bg-[#C80026] disabled:opacity-50 text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg shadow-red-600/30 shrink-0 font-bold"
         >
           {ingesting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4 fill-current" />}
           <span>Ingest New Job Stream Event</span>
@@ -844,29 +844,29 @@ function IngestStreamView({ onJobIngested }) {
       </div>
 
       {/* Stream Event Log */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-4 pb-3 border-b border-slate-200 flex items-center justify-between">
+      <div className="bg-[#111116] border border-zinc-800 rounded-2xl p-6 shadow-xl">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-4 pb-3 border-b border-zinc-800 flex items-center justify-between">
           <span>Real-Time Indexing Log</span>
-          <span className="text-[10px] text-slate-500 font-mono">Total Active Jobs: {indexStats.total_jobs_indexed}</span>
+          <span className="text-[10px] text-zinc-500 font-mono">Total Active Jobs: {indexStats.total_jobs_indexed}</span>
         </h3>
 
         {streamEvents.length > 0 ? (
           <div className="space-y-3">
             {streamEvents.map((evt, i) => (
-              <div key={i} className="bg-[#F8FAFC] border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div key={i} className="bg-black border border-zinc-800/90 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div className="flex items-start gap-3">
                   <div className="w-2 h-2 rounded-full bg-[#E4002B] mt-1.5 shrink-0" />
                   <div>
-                    <div className="font-bold text-slate-900 text-sm">{evt.job.title}</div>
-                    <div className="text-slate-500 font-mono text-[11px]">{evt.job.company} • {evt.job.location} • {evt.job.work_mode}</div>
+                    <div className="font-bold text-white text-sm">{evt.job.title}</div>
+                    <div className="text-zinc-400 font-mono text-[11px]">{evt.job.company} • {evt.job.location} • {evt.job.work_mode}</div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-emerald-600 font-bold">
+                  <span className="font-mono text-emerald-400 font-bold">
                     ${evt.job.salary_min?.toLocaleString()} - ${evt.job.salary_max?.toLocaleString()}
                   </span>
-                  <span className="text-[10px] font-mono text-slate-500 bg-slate-200 px-2 py-0.5 rounded">
+                  <span className="text-[10px] font-mono text-zinc-500 bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800">
                     {evt.time}
                   </span>
                 </div>
@@ -874,7 +874,7 @@ function IngestStreamView({ onJobIngested }) {
             ))}
           </div>
         ) : (
-          <div className="py-12 text-center text-xs text-slate-500">
+          <div className="py-12 text-center text-xs text-zinc-500">
             Click "Ingest New Job Stream Event" above to trigger an incoming job update and observe real-time dual index synchronization.
           </div>
         )}
@@ -925,13 +925,13 @@ function EvaluationView() {
   return (
     <div className="space-y-6">
       {/* Eval Header */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-[#111116] border border-zinc-800 rounded-2xl p-6 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <BarChart3 className="w-5 h-5 text-[#E4002B]" />
             Information Retrieval & LLM Generation Benchmark Suite
           </h2>
-          <p className="text-xs text-slate-500 mt-1 max-w-2xl">
+          <p className="text-xs text-zinc-400 mt-1 max-w-2xl">
             Automated benchmark suite measuring retrieval precision, ranking quality (MRR, NDCG@5), and LLM generation faithfulness across realistic candidate queries with ground-truth labels.
           </p>
         </div>
@@ -939,7 +939,7 @@ function EvaluationView() {
         <button
           onClick={runEvaluation}
           disabled={running}
-          className="bg-[#E4002B] hover:bg-[#C80026] disabled:opacity-50 text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-md shadow-red-500/20 shrink-0"
+          className="bg-[#E4002B] hover:bg-[#C80026] disabled:opacity-50 text-white px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 shadow-lg shadow-red-600/30 shrink-0 font-bold"
         >
           {running ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4 fill-current" />}
           <span>Run Live Benchmark</span>
@@ -960,13 +960,13 @@ function EvaluationView() {
 
       {/* Query Results Table */}
       {evalResult && evalResult.details && (
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs overflow-x-auto">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-4 pb-3 border-b border-slate-200">
+        <div className="bg-[#111116] border border-zinc-800 rounded-2xl p-6 shadow-xl overflow-x-auto">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-300 mb-4 pb-3 border-b border-zinc-800">
             Query-Level Retrieval & Evaluation Breakdown ({evalResult.details.length} Test Cases)
           </h3>
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 text-slate-500">
+              <tr className="border-b border-zinc-800 text-zinc-400">
                 <th className="pb-3 font-semibold">Benchmark Query</th>
                 <th className="pb-3 font-semibold">Category</th>
                 <th className="pb-3 font-semibold">Retrieved Jobs</th>
@@ -976,16 +976,16 @@ function EvaluationView() {
                 <th className="pb-3 font-semibold">Latency</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 font-mono text-[11px]">
+            <tbody className="divide-y divide-zinc-800/80 font-mono text-[11px]">
               {evalResult.details.map((q, idx) => (
-                <tr key={idx} className="hover:bg-slate-50">
-                  <td className="py-2.5 font-sans font-medium text-slate-900">{q.query}</td>
+                <tr key={idx} className="hover:bg-zinc-900/60">
+                  <td className="py-2.5 font-sans font-medium text-zinc-100">{q.query}</td>
                   <td className="py-2.5 text-[#E4002B] font-semibold">{q.category}</td>
-                  <td className="py-2.5 text-slate-600">{q.retrieved.slice(0, 3).join(', ')}</td>
-                  <td className="py-2.5 text-emerald-600 font-bold">{q.reciprocal_rank}</td>
-                  <td className="py-2.5 text-emerald-600 font-bold">{q.ndcg_at_5}</td>
-                  <td className="py-2.5 text-slate-800">{q.precision_at_3}</td>
-                  <td className="py-2.5 text-slate-500">{q.latency_ms}ms</td>
+                  <td className="py-2.5 text-zinc-400">{q.retrieved.slice(0, 3).join(', ')}</td>
+                  <td className="py-2.5 text-emerald-400 font-bold">{q.reciprocal_rank}</td>
+                  <td className="py-2.5 text-emerald-400 font-bold">{q.ndcg_at_5}</td>
+                  <td className="py-2.5 text-zinc-200">{q.precision_at_3}</td>
+                  <td className="py-2.5 text-zinc-500">{q.latency_ms}ms</td>
                 </tr>
               ))}
             </tbody>
@@ -998,10 +998,10 @@ function EvaluationView() {
 
 function MetricCard({ label, value, sub }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs">
-      <span className="text-[10px] uppercase font-bold text-slate-500 block">{label}</span>
-      <div className="text-xl font-bold font-mono text-slate-900 mt-1 mb-0.5">{value}</div>
-      <span className="text-[10px] text-slate-500 block">{sub}</span>
+    <div className="bg-[#111116] border border-zinc-800 rounded-xl p-3.5 shadow-md">
+      <span className="text-[10px] uppercase font-bold text-zinc-500 block">{label}</span>
+      <div className="text-xl font-bold font-mono text-white mt-1 mb-0.5">{value}</div>
+      <span className="text-[10px] text-zinc-400 block">{sub}</span>
     </div>
   );
 }
