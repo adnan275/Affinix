@@ -30,72 +30,81 @@ Affinix decouples retrieval, agent orchestration, and presentation layers for hi
 
 ```mermaid
 flowchart TD
-    Client["Client / Web Browser<br/>(60-30-10 Polar White / Glacier Blue / Racing Red)"]
-    
-    subgraph API_Gateway ["FastAPI Core Application Layer"]
-        HealthRoute["/api/health<br/>Index Healthcheck"]
-        SearchRoute["/api/search<br/>Hybrid & Personalized Query"]
-        AgentRoute["/api/agent/chat<br/>Tool Calling & Memory Session"]
-        JobsRoute["/api/jobs<br/>CRUD & Stream Simulation"]
-        CandidateRoute["/api/candidates<br/>Profile & Resume Extraction"]
-        EvalRoute["/api/eval/run<br/>Benchmark Runner"]
+    Client[Web Browser - 60-30-10 Polar UI]
+
+    subgraph Gateway [FastAPI Core Application Layer]
+        SearchRoute[/api/search - Hybrid Query]
+        AgentRoute[/api/agent/chat - Agent Session]
+        JobsRoute[/api/jobs - Ingest and CRUD]
+        EvalRoute[/api/eval/run - Benchmark Runner]
     end
 
-    subgraph Agent_Core ["Autonomous Agent Subsystem"]
-        MemoryMgr["MemoryManager<br/>(Episodic & Conversation History)"]
-        ToolReg["ToolRegistry<br/>(6 Executable Domain Tools)"]
-        Orchestrator["AgentOrchestrator<br/>(Intent Parsing, Tool Calling, Structured JSON)"]
+    subgraph AgentSystem [Autonomous Agent Subsystem]
+        Orchestrator[Agent Orchestrator]
+        MemoryMgr[Memory Manager]
+        ToolReg[Tool Registry]
     end
 
-    subgraph Retrieval_Engine ["Search & Retrieval Engine"]
-        BM25["Okapi BM25 Inverted Index<br/>(Term Frequency, IDF, Length Norm)"]
-        DenseVector["Dense Vector Store<br/>(Bi-Gram Feature Hasher & Cosine Distance)"]
-        RRF["Reciprocal Rank Fusion (RRF)<br/>k = 60 Score Fusion"]
-        Reranker["Multi-Factor Personalizer<br/>(Skills Overlap, Exp Fit, Salary Alignment)"]
+    subgraph RetrievalEngine [Search and Retrieval Engine]
+        BM25[Okapi BM25 Index]
+        DenseVector[Dense Vector Store]
+        RRF[Reciprocal Rank Fusion]
+        Reranker[Candidate-Job Personalizer]
     end
 
-    subgraph Storage_Layer ["Persistence & Database Layer"]
-        SQLiteDB[("SQLite 3 (WAL Mode)<br/>Foreign Keys, Multi-Column Indexes")]
+    subgraph Storage [Persistence Layer]
+        SQLiteDB[(SQLite WAL Database)]
     end
 
-    Client -->|HTTP / JSON| API_Gateway
-    SearchRoute --> Retrieval_Engine
-    AgentRoute --> Agent_Core
-    Agent_Core -->|Tool Execution| Retrieval_Engine
-    Agent_Core -->|Session State| SQLiteDB
-    Retrieval_Engine -->|Metadata Lookup| SQLiteDB
-    JobsRoute -->|Live Stream Ingestion| Retrieval_Engine
-    JobsRoute -->|Persist New Jobs| SQLiteDB
-    EvalRoute -->|Benchmark Queries| Retrieval_Engine
-    EvalRoute -->|Record Metric Runs| SQLiteDB
+    Client --> SearchRoute
+    Client --> AgentRoute
+    Client --> JobsRoute
+    Client --> EvalRoute
+
+    SearchRoute --> BM25
+    SearchRoute --> DenseVector
+    BM25 --> RRF
+    DenseVector --> RRF
+    RRF --> Reranker
+
+    AgentRoute --> Orchestrator
+    Orchestrator --> MemoryMgr
+    Orchestrator --> ToolReg
+    ToolReg --> Reranker
+    ToolReg --> BM25
+
+    JobsRoute --> BM25
+    JobsRoute --> DenseVector
+    JobsRoute --> SQLiteDB
+
+    EvalRoute --> RRF
+    EvalRoute --> SQLiteDB
+
+    MemoryMgr --> SQLiteDB
+    Reranker --> SQLiteDB
 ```
 
 ---
 
 ## Hybrid Retrieval & Ranking Pipeline
 
-Job matching requires combining high-precision keyword signals (e.g., exact technology names like `Kafka`, `PyTorch`, `FastAPI`) with semantic intent matching (e.g., `building scalable systems`, `LLM pipelines`). Affinix executes a three-stage retrieval pipeline:
+Job matching requires combining high-precision keyword signals (such as exact technology names like `Kafka`, `PyTorch`, `FastAPI`) with semantic intent matching (such as `building scalable distributed systems`, `LLM agent workflows`). Affinix executes a three-stage retrieval pipeline:
 
 ```mermaid
 flowchart LR
-    Query["Incoming Query<br/>+ Candidate ID"] --> Fork["Query Processor"]
+    Query[Search Query and Candidate ID] --> Parser[Query Tokenizer]
     
-    subgraph Stage1 ["Stage 1: Dual Index Retrieval"]
-        Fork -->|Tokens| BM25["Okapi BM25 Index<br/>IDF Weighting"]
-        Fork -->|Vector Embedding| Vector["Dense Encoder<br/>Cosine Similarity"]
-    end
-
-    subgraph Stage2 ["Stage 2: Score Blending"]
-        BM25 --> RRF["Reciprocal Rank Fusion<br/>RRF(d) = Sum 1 / (60 + rank)"]
-        Vector --> RRF
-        RRF --> Filter["Faceted Filters<br/>(Seniority, Work Mode, Location)"]
-    end
-
-    subgraph Stage3 ["Stage 3: Personalization & Reranking"]
-        Filter --> Rerank["Candidate-Job Reranker"]
-        Candidate["Candidate Profile<br/>(Skills, Experience, Salary)"] --> Rerank
-        Rerank --> Output["Ranked & Scored Opportunities<br/>+ Detailed Fit Breakdown"]
-    end
+    Parser --> BM25[BM25 Index - Keyword Match]
+    Parser --> Vector[Dense Hasher - Semantic Match]
+    
+    BM25 --> Fusion[Reciprocal Rank Fusion k=60]
+    Vector --> Fusion
+    
+    Fusion --> Filter[Faceted Metadata Filters]
+    Filter --> Personalizer[Personalization Reranker]
+    Profile[(Candidate Profile)] --> Personalizer
+    
+    Personalizer --> Results[Ranked Opportunities with Score Breakdown]
 ```
 
 ### Mathematical Formulations
@@ -122,33 +131,32 @@ The conversational agent maintains conversational state and candidate episodic p
 ```mermaid
 sequenceDiagram
     autonumber
-    actor User as User / Candidate
+    actor User as User
     participant Agent as AgentOrchestrator
     participant Memory as MemoryManager
     participant Tools as ToolRegistry
     participant Search as HybridRetriever
-    participant DB as SQLite DB
+    participant DB as SQLite Database
 
-    User->>Agent: "Find remote senior AI engineer positions and check fit"
+    User->>Agent: Find remote senior AI engineer positions and check fit
     Agent->>Memory: get_conversation_history(session_id)
     Memory->>DB: Query agent_messages
-    DB-->>Memory: Past 6 turns
+    DB-->>Memory: Past turns
     Agent->>Memory: get_memories()
     Memory->>DB: Query candidate_memories
-    DB-->>Memory: Stored preferences (e.g. Remote Only)
+    DB-->>Memory: Stored preferences (Remote only)
     
-    Note over Agent: Intent Recognition & Tool Planning
-    Agent->>Tools: execute("search_jobs", query="senior AI engineer", work_mode="Remote")
-    Tools->>Search: retrieve("senior AI engineer", filters)
-    Search-->>Tools: Top 4 candidate jobs
+    Agent->>Tools: execute search_jobs(query, work_mode)
+    Tools->>Search: retrieve(query, filters)
+    Search-->>Tools: Top candidate jobs
     Tools-->>Agent: Structured job records
 
-    Agent->>Tools: execute("match_candidate_to_job", job_id="job-ai-01")
-    Tools-->>Agent: Detailed fit radar (Overlap: 85%, Missing: None)
+    Agent->>Tools: execute match_candidate_to_job(job_id)
+    Tools-->>Agent: Detailed fit radar (Overlap: 85%)
     
-    Agent->>Memory: append_message(role="assistant", content, tool_calls)
-    Memory->>DB: Store assistant response + execution trace
-    Agent-->>User: Structured response + live tool execution trace
+    Agent->>Memory: append_message(role, content, tool_calls)
+    Memory->>DB: Store assistant response and execution trace
+    Agent-->>User: Structured response and execution trace
 ```
 
 ---
@@ -159,14 +167,14 @@ Normalized schema with foreign key constraints, composite unique indexes, and Wr
 
 ```mermaid
 erDiagram
-    CANDIDATES ||--o{ CANDIDATE_SKILLS : possesses
+    CANDIDATES ||--o{ CANDIDATE_SKILLS : has
     CANDIDATES ||--o{ RESUMES : submits
     CANDIDATES ||--o{ APPLICATIONS : files
     CANDIDATES ||--o{ CANDIDATE_MEMORIES : retains
-    CANDIDATES ||--o{ AGENT_SESSIONS : participates
-    JOBS ||--o{ APPLICATIONS : receives
-    AGENT_SESSIONS ||--o{ AGENT_MESSAGES : records
-    EVAL_RUNS ||--o{ EVAL_QUERY_RESULTS : evaluates
+    CANDIDATES ||--o{ AGENT_SESSIONS : owns
+    JOBS ||--o{ APPLICATIONS : target
+    AGENT_SESSIONS ||--o{ AGENT_MESSAGES : logs
+    EVAL_RUNS ||--o{ EVAL_QUERY_RESULTS : contains
 
     JOBS {
         string id PK
@@ -181,13 +189,13 @@ erDiagram
         int salary_min
         int salary_max
         string status
-        timestamp created_at
+        string created_at
     }
 
     CANDIDATES {
         string id PK
         string full_name
-        string email UK
+        string email
         string headline
         string summary
         int years_experience
@@ -195,7 +203,7 @@ erDiagram
         string preferred_work_mode
         int expected_salary
         string location
-        timestamp created_at
+        string created_at
     }
 
     CANDIDATE_SKILLS {
@@ -213,14 +221,14 @@ erDiagram
         string memory_key
         string memory_value
         float confidence
-        timestamp created_at
+        string created_at
     }
 
     AGENT_SESSIONS {
         string session_id PK
         string candidate_id FK
         string title
-        timestamp created_at
+        string created_at
     }
 
     AGENT_MESSAGES {
@@ -230,7 +238,7 @@ erDiagram
         string content
         string tool_calls_json
         string tool_call_id
-        timestamp created_at
+        string created_at
     }
 
     EVAL_RUNS {
@@ -245,7 +253,7 @@ erDiagram
         float ndcg_at_5
         float faithfulness_score
         float avg_latency_ms
-        timestamp created_at
+        string created_at
     }
 
     EVAL_QUERY_RESULTS {
@@ -269,19 +277,23 @@ An automated evaluation framework measures both information retrieval accuracy a
 
 ```mermaid
 flowchart TD
-    Bench["Benchmark Query Dataset<br/>(10 Ground-Truth Test Cases)"] --> Runner["Evaluation Runner"]
+    Bench[Benchmark Query Dataset - 10 Test Cases] --> Runner[Evaluation Runner]
     
-    subgraph Metrics ["Measured Metrics"]
-        Runner --> MRR["Mean Reciprocal Rank (MRR)<br/>Target: > 0.80"]
-        Runner --> NDCG["NDCG@5<br/>Rank Quality"]
-        Runner --> Prec["Precision@3 & Precision@5<br/>Top-K Relevance"]
-        Runner --> Rec["Recall@5<br/>Candidate Coverage"]
-        Runner --> Faith["Faithfulness / Grounding Score<br/>RAG Context Groundedness"]
-        Runner --> Latency["Inference Latency<br/>Measured in milliseconds"]
-    end
+    Runner --> MRR[Mean Reciprocal Rank - Target gt 0.80]
+    Runner --> NDCG[NDCG at 5 - Rank Quality]
+    Runner --> Prec[Precision at 3 and 5 - Accuracy]
+    Runner --> Rec[Recall at 5 - Candidate Coverage]
+    Runner --> Faith[Faithfulness - RAG Grounding]
+    Runner --> Latency[Latency - Execution Speed]
 
-    Metrics --> Report["Evaluation Report & Database Persistence"]
-    Report --> UI["Real-time Benchmark Dashboard"]
+    MRR --> Report[Evaluation Report and DB Persistence]
+    NDCG --> Report
+    Prec --> Report
+    Rec --> Report
+    Faith --> Report
+    Latency --> Report
+
+    Report --> Dashboard[Real-Time Benchmark Dashboard]
 ```
 
 ### Benchmark Metrics Defined
@@ -300,12 +312,12 @@ To address real-world scenarios where job indices change continuously (jobs adde
 
 ```mermaid
 flowchart LR
-    Event["Stream Event<br/>(New Job Post)"] --> Normalize["Schema Validation<br/>& Normalization"]
-    Normalize --> DBWrite["Atomic Write to SQLite<br/>(WAL Mode)"]
-    Normalize --> Inverted["Incremental BM25 Inversion<br/>(Token Postings Update)"]
-    Normalize --> VectorStore["Vector Store Insert<br/>(Unit-Normalized Embedding)"]
-    Inverted --> Ready["Zero-Downtime Query Ready"]
-    VectorStore --> Ready
+    Event[Incoming Stream Event - New Job] --> Validation[Schema Validation and Normalization]
+    Validation --> DBWrite[Atomic Write to SQLite WAL]
+    Validation --> BM25Update[Incremental BM25 Inverted Postings]
+    Validation --> VectorUpdate[Dense Vector Store Insert]
+    BM25Update --> Live[Zero-Downtime Query Ready]
+    VectorUpdate --> Live
 ```
 
 ---
