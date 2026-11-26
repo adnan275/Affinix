@@ -1,0 +1,63 @@
+[
+  {
+    "id": "cand-01",
+    "full_name": "Adnan Rizvi",
+    "email": "adnan@affinix.ai",
+    "headline": "AI Systems & Backend Engineer | LLM Agents & Recommender Architect",
+    "summary": "Passionate software engineer specializing in LLM tool use, semantic search engines, RAG pipelines, and high-performance Python backends. Experienced with hybrid retrieval (BM25 + dense vectors), Docker deployments, and automated evaluation metrics.",
+    "years_experience": 3,
+    "preferred_role": "AI Engineer",
+    "preferred_work_mode": "Remote",
+    "expected_salary": 140000,
+    "location": "Remote / Hybrid",
+    "skills": [
+      {"skill_name": "Python", "proficiency": "expert", "years_experience": 3.5},
+      {"skill_name": "FastAPI", "proficiency": "advanced", "years_experience": 3.0},
+      {"skill_name": "LLM", "proficiency": "advanced", "years_experience": 2.0},
+      {"skill_name": "RAG", "proficiency": "advanced", "years_experience": 2.0},
+      {"skill_name": "Vector Databases", "proficiency": "intermediate", "years_experience": 2.0},
+      {"skill_name": "Docker", "proficiency": "intermediate", "years_experience": 2.0},
+      {"skill_name": "PostgreSQL", "proficiency": "advanced", "years_experience": 2.5},
+      {"skill_name": "React", "proficiency": "intermediate", "years_experience": 1.5}
+    ]
+  },
+  {
+    "id": "cand-02",
+    "full_name": "Elena Rostova",
+    "email": "elena.rostova@example.com",
+    "headline": "Senior Distributed Systems & Go Backend Engineer",
+    "summary": "Distributed systems engineer with 6 years building microservices, event streaming architectures, Kafka pipelines, and low latency caching layers.",
+    "years_experience": 6,
+    "preferred_role": "Backend Distributed Systems Engineer",
+    "preferred_work_mode": "Remote",
+    "expected_salary": 185000,
+    "location": "Seattle, WA",
+    "skills": [
+      {"skill_name": "Go", "proficiency": "expert", "years_experience": 6.0},
+      {"skill_name": "Distributed Systems", "proficiency": "expert", "years_experience": 5.0},
+      {"skill_name": "Kafka", "proficiency": "advanced", "years_experience": 4.0},
+      {"skill_name": "PostgreSQL", "proficiency": "expert", "years_experience": 6.0},
+      {"skill_name": "Redis", "proficiency": "advanced", "years_experience": 4.0},
+      {"skill_name": "Docker", "proficiency": "advanced", "years_experience": 4.0}
+    ]
+  },
+  {
+    "id": "cand-03",
+    "full_name": "Marcus Vance",
+    "email": "marcus.vance@example.com",
+    "headline": "Full Stack React / Node.js Developer",
+    "summary": "Frontend-leaning full stack developer focused on component systems, accessible web interfaces, Tailwind CSS, TypeScript, and interactive real-time apps.",
+    "years_experience": 4,
+    "preferred_role": "Full Stack Developer",
+    "preferred_work_mode": "Hybrid",
+    "expected_salary": 135000,
+    "location": "San Francisco, CA",
+    "skills": [
+      {"skill_name": "React", "proficiency": "expert", "years_experience": 4.0},
+      {"skill_name": "TypeScript", "proficiency": "advanced", "years_experience": 3.5},
+      {"skill_name": "Tailwind CSS", "proficiency": "expert", "years_experience": 3.0},
+      {"skill_name": "Node.js", "proficiency": "intermediate", "years_experience": 3.0},
+      {"skill_name": "SQL", "proficiency": "intermediate", "years_experience": 2.0}
+    ]
+  }
+]
