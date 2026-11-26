@@ -30,30 +30,30 @@ Affinix decouples retrieval, agent orchestration, and presentation layers for hi
 
 ```mermaid
 flowchart TD
-    Client[Web Browser - 60-30-10 Polar UI]
+    Client["Web Browser - 60-30-10 Polar UI"]
 
     subgraph Gateway [FastAPI Core Application Layer]
-        SearchRoute[/api/search - Hybrid Query]
-        AgentRoute[/api/agent/chat - Agent Session]
-        JobsRoute[/api/jobs - Ingest and CRUD]
-        EvalRoute[/api/eval/run - Benchmark Runner]
+        SearchRoute["API Search: Hybrid Query"]
+        AgentRoute["API Agent: Chat & Memory"]
+        JobsRoute["API Jobs: Ingestion & CRUD"]
+        EvalRoute["API Eval: Benchmark Runner"]
     end
 
     subgraph AgentSystem [Autonomous Agent Subsystem]
-        Orchestrator[Agent Orchestrator]
-        MemoryMgr[Memory Manager]
-        ToolReg[Tool Registry]
+        Orchestrator["Agent Orchestrator"]
+        MemoryMgr["Memory Manager"]
+        ToolReg["Tool Registry"]
     end
 
-    subgraph RetrievalEngine [Search and Retrieval Engine]
-        BM25[Okapi BM25 Index]
-        DenseVector[Dense Vector Store]
-        RRF[Reciprocal Rank Fusion]
-        Reranker[Candidate-Job Personalizer]
+    subgraph RetrievalEngine [Search & Retrieval Engine]
+        BM25["Okapi BM25 Index"]
+        DenseVector["Dense Vector Store"]
+        RRF["Reciprocal Rank Fusion"]
+        Reranker["Candidate-Job Personalizer"]
     end
 
     subgraph Storage [Persistence Layer]
-        SQLiteDB[(SQLite WAL Database)]
+        SQLiteDB[("SQLite WAL Database")]
     end
 
     Client --> SearchRoute
