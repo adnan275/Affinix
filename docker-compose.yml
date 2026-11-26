@@ -1,0 +1,19 @@
+services:
+  affinix:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: affinix-app
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_NAME=Affinix
+      - RRF_K=60
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - affinix-data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  affinix-data:
