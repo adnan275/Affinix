@@ -2,6 +2,9 @@
 
 An AI-powered job matching and semantic search platform featuring autonomous LLM agents with multi-hop tool execution, conversational episodic memory, dynamic hybrid retrieval (BM25 + dense vector embeddings with Reciprocal Rank Fusion), and an automated evaluation benchmark suite.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/adnan275/Affinix)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/new/template?template=https%3A%2F%2Fgithub.com%2Fadnan275%2FAffinix)
+
 ---
 
 ## Architectural Overview
@@ -83,14 +86,30 @@ The relational schema is normalized with foreign keys, indexes, and write-ahead 
 
 ---
 
-## Quickstart
+## Cloud Deployment
 
-### Prerequisites
-- Python 3.10+
-- Node.js 18+ (for frontend development)
-- Docker (optional, for containerized run)
+Affinix includes pre-configured deployment blueprints for multiple cloud providers:
 
-### Local Setup
+### Option 1: Render (Recommended, Free Tier)
+1. Click the **Deploy to Render** button at the top of the repository, or log in to [Render](https://render.com).
+2. Choose **New** -> **Blueprint**, select your `Affinix` repository.
+3. Render automatically reads `render.yaml`, sets up the Python environment, builds the frontend, and launches the application with an instant HTTPS public URL.
+
+### Option 2: Railway
+1. Click the **Deploy on Railway** button or create a project on [Railway](https://railway.app).
+2. Link `https://github.com/adnan275/Affinix`.
+3. Railway automatically detects the multi-stage `Dockerfile` and deploys it.
+
+### Option 3: Fly.io
+Deploy in one command with the Fly CLI:
+```bash
+fly launch
+fly deploy
+```
+
+---
+
+## Local Setup
 
 1. **Clone the repository**:
    ```bash

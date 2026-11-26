@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: affinix
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_NAME
+        value: Affinix
+      - key: RRF_K
+        value: 60
